@@ -1,8 +1,6 @@
 # kilo-code
 
-## 4.100.0
-
-### Minor Changes
+## [v4.100.0]
 
 - [#2567](https://github.com/Kilo-Org/kilocode/pull/2567) [`68ea97f`](https://github.com/Kilo-Org/kilocode/commit/68ea97fc02861e932cf0357d60d73a3204ed19ef) Thanks [@billycao](https://github.com/billycao)! - Add provider support for Synthetic (https://synthetic.new)
 
