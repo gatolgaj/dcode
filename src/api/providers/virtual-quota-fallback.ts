@@ -1,6 +1,5 @@
 // kilocode_change - new file
 import { Anthropic } from "@anthropic-ai/sdk"
-import { z } from "zod"
 import * as vscode from "vscode"
 import type { ModelInfo, ProviderSettings } from "@roo-code/types"
 import { ProviderSettingsManager } from "../../core/config/ProviderSettingsManager"
@@ -10,12 +9,22 @@ import pWaitFor from "p-wait-for"
 
 import type { ApiHandler, ApiHandlerCreateMessageMetadata } from "../index"
 import { buildApiHandler } from "../index"
-import { virtualQuotaFallbackProfileDataSchema } from "../../../packages/types/src/provider-settings"
 import { OpenRouterHandler } from "./openrouter"
 import { UsageTracker } from "../../utils/usage-tracker"
 import { type UsageWindow } from "@roo-code/types"
 
-type VirtualQuotaFallbackProfile = z.infer<typeof virtualQuotaFallbackProfileDataSchema>
+type VirtualQuotaFallbackProfile = {
+	profileName?: string
+	profileId?: string
+	profileLimits?: {
+		tokensPerMinute?: number
+		tokensPerHour?: number
+		tokensPerDay?: number
+		requestsPerMinute?: number
+		requestsPerHour?: number
+		requestsPerDay?: number
+	}
+}
 
 interface HandlerConfig {
 	handler: ApiHandler

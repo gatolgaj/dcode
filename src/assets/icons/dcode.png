@@ -1,0 +1,12 @@
+<!-- This is a placeholder. You'll need to create a proper PNG file from the SVG design -->
+<!-- For now, I'll create an SVG version that can be converted to PNG -->
+<svg id="D_Code_Icon" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 128 128" width="128" height="128">
+  <!-- Background circle -->
+  <circle cx="64" cy="64" r="60" fill="#2563eb" stroke="#1e40af" stroke-width="2"/>
+  
+  <!-- D Letter -->
+  <path fill="white" d="M25,35 L25,93 L55,93 C75,93 85,83 85,73 L85,55 C85,45 75,35 55,35 L25,35 Z M35,45 L55,45 C65,45 75,50 75,55 L75,73 C75,78 65,83 55,83 L35,83 L35,45 Z"/>
+  
+  <!-- Dot separator -->
+  <circle fill="#22c55e" cx="100" cy="85" r="8"/>
+</svg> 

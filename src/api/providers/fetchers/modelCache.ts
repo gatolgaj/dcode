@@ -26,6 +26,8 @@ import { getDeepInfraModels } from "./deepinfra"
 import { cerebrasModels } from "@roo-code/types"
 // kilocode_change end
 
+import { getEnvoyAiGatewayModels } from "./envoy-ai-gateway"
+
 const memoryCache = new NodeCache({ stdTTL: 5 * 60, checkperiod: 5 * 60 })
 
 export /*kilocode_change*/ async function writeModels(router: RouterName, data: ModelRecord) {
@@ -95,6 +97,9 @@ export const getModels = async (options: GetModelsOptions): Promise<ModelRecord>
 							: "/api/openrouter"),
 					headers: options.kilocodeToken ? { Authorization: `Bearer ${options.kilocodeToken}` } : undefined,
 				})
+				break
+			case "envoy-ai-gateway":
+				models = await getEnvoyAiGatewayModels(options.apiKey, options.baseUrl)
 				break
 			case "deepinfra":
 				models = await getDeepInfraModels(options.apiKey, options.baseUrl)

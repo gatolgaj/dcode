@@ -4,7 +4,7 @@
 	"description": "%extension.description%",
 	"publisher": "kilocode",
 	"version": "4.91.2",
-	"icon": "assets/icons/logo-outline-black.png",
+	"icon": "assets/icons/dcode-main.png",
 	"galleryBanner": {
 		"color": "#FFFFFF",
 		"theme": "light"
@@ -113,8 +113,8 @@
 				{
 					"id": "kilo-code-ActivityBar",
 					"title": "%views.activitybar.title%",
-					"icon": "assets/icons/kilo.png",
-					"darkIcon": "assets/icons/kilo-dark.png",
+					"icon": "assets/icons/dcode.svg",
+					"darkIcon": "assets/icons/dcode-dark-activity.svg",
 					"when": "isMac"
 				}
 			]
@@ -254,8 +254,8 @@
 				"command": "kilo-code.generateCommitMessage",
 				"title": "%command.generateCommitMessage.title%",
 				"icon": {
-					"light": "assets/icons/kilo-light.svg",
-					"dark": "assets/icons/kilo-dark.svg"
+					"light": "assets/icons/dcode-light.svg",
+					"dark": "assets/icons/dcode-dark.svg"
 				},
 				"category": "%configuration.title%"
 			},

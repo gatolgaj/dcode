@@ -102,6 +102,7 @@ import {
 	Fireworks,
 	Featherless,
 	VercelAiGateway,
+	EnvoyAiGateway,
 } from "./providers"
 
 import { MODELS_BY_PROVIDER, PROVIDERS } from "./constants"
@@ -277,14 +278,19 @@ const ApiOptions = ({
 		],
 	)
 
-	useEffect(() => {
-		const apiValidationResult = validateApiConfigurationExcludingModelErrors(
+	const apiValidationResult = useMemo(() => {
+		const result = validateApiConfigurationExcludingModelErrors(
 			apiConfiguration,
 			routerModels,
 			organizationAllowList,
 		)
+		console.log("API validation result for", apiConfiguration.apiProvider, ":", result)
+		return result
+	}, [apiConfiguration, routerModels, organizationAllowList])
+
+	useEffect(() => {
 		setErrorMessage(apiValidationResult)
-	}, [apiConfiguration, routerModels, organizationAllowList, setErrorMessage])
+	}, [apiValidationResult, setErrorMessage])
 
 	const selectedProviderModels = useMemo(() => {
 		const models = MODELS_BY_PROVIDER[selectedProvider]
@@ -345,6 +351,8 @@ const ApiOptions = ({
 				unbound: { field: "unboundModelId", default: unboundDefaultModelId },
 				requesty: { field: "requestyModelId", default: requestyDefaultModelId },
 				litellm: { field: "litellmModelId", default: litellmDefaultModelId },
+				"envoy-ai-gateway": { field: "litellmModelId", default: "gpt-3.5-turbo" },
+				sambanova: { field: "apiModelId", default: sambaNovaDefaultModelId },
 				anthropic: { field: "apiModelId", default: anthropicDefaultModelId },
 				cerebras: { field: "apiModelId", default: cerebrasDefaultModelId },
 				"claude-code": { field: "apiModelId", default: claudeCodeDefaultModelId },
@@ -360,7 +368,6 @@ const ApiOptions = ({
 				chutes: { field: "apiModelId", default: chutesDefaultModelId },
 				bedrock: { field: "apiModelId", default: bedrockDefaultModelId },
 				vertex: { field: "apiModelId", default: vertexDefaultModelId },
-				sambanova: { field: "apiModelId", default: sambaNovaDefaultModelId },
 				zai: {
 					field: "apiModelId",
 					default:
@@ -396,7 +403,9 @@ const ApiOptions = ({
 	)
 
 	const modelValidationError = useMemo(() => {
-		return getModelValidationError(apiConfiguration, routerModels, organizationAllowList)
+		const error = getModelValidationError(apiConfiguration, routerModels, organizationAllowList)
+		console.log("Model validation error for", apiConfiguration.apiProvider, ":", error)
+		return error
 	}, [apiConfiguration, routerModels, organizationAllowList])
 
 	const docs = useMemo(() => {
@@ -661,6 +670,15 @@ const ApiOptions = ({
 
 			{selectedProvider === "litellm" && (
 				<LiteLLM
+					apiConfiguration={apiConfiguration}
+					setApiConfigurationField={setApiConfigurationField}
+					organizationAllowList={organizationAllowList}
+					modelValidationError={modelValidationError}
+				/>
+			)}
+
+			{selectedProvider === "envoy-ai-gateway" && (
+				<EnvoyAiGateway
 					apiConfiguration={apiConfiguration}
 					setApiConfigurationField={setApiConfigurationField}
 					organizationAllowList={organizationAllowList}

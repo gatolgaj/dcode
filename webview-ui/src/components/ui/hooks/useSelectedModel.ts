@@ -185,6 +185,11 @@ function getSelectedModel({
 			const info = routerModels.litellm[id]
 			return { id, info }
 		}
+		case "envoy-ai-gateway": {
+			const id = apiConfiguration.litellmModelId ?? "gpt-3.5-turbo"
+			const info = routerModels["envoy-ai-gateway"]?.[id]
+			return { id, info }
+		}
 		case "deepinfra": {
 			const id = apiConfiguration.deepInfraModelId ?? deepInfraDefaultModelId
 			const info = routerModels.deepinfra[id]

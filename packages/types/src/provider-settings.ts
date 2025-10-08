@@ -62,6 +62,7 @@ export const providerNames = [
 	"deepinfra",
 	"gemini-cli",
 	"virtual-quota-fallback",
+	"envoy-ai-gateway",
 	// kilocode_change end
 	"huggingface",
 	"cerebras",
@@ -381,6 +382,12 @@ const vercelAiGatewaySchema = baseProviderSettingsSchema.extend({
 	vercelAiGatewayModelId: z.string().optional(),
 })
 
+const envoyAiGatewaySchema = baseProviderSettingsSchema.extend({
+	litellmApiKey: z.string().optional(), // Reuse litellm fields for base URL and API key
+	litellmBaseUrl: z.string().optional(),
+	litellmModelId: z.string().optional(),
+})
+
 const defaultSchema = z.object({
 	apiProvider: z.undefined(),
 })
@@ -412,6 +419,7 @@ export const providerSettingsSchemaDiscriminated = z.discriminatedUnion("apiProv
 	geminiCliSchema.merge(z.object({ apiProvider: z.literal("gemini-cli") })),
 	kilocodeSchema.merge(z.object({ apiProvider: z.literal("kilocode") })),
 	virtualQuotaFallbackSchema.merge(z.object({ apiProvider: z.literal("virtual-quota-fallback") })),
+	envoyAiGatewaySchema.merge(z.object({ apiProvider: z.literal("envoy-ai-gateway") })),
 	// kilocode_change end
 	groqSchema.merge(z.object({ apiProvider: z.literal("groq") })),
 	huggingFaceSchema.merge(z.object({ apiProvider: z.literal("huggingface") })),
@@ -447,6 +455,7 @@ export const providerSettingsSchema = z.object({
 	...kilocodeSchema.shape,
 	...virtualQuotaFallbackSchema.shape,
 	...deepInfraSchema.shape,
+	...envoyAiGatewaySchema.shape,
 	// kilocode_change end
 	...openAiNativeSchema.shape,
 	...mistralSchema.shape,
@@ -627,6 +636,7 @@ export const MODELS_BY_PROVIDER: Record<
 	kilocode: { id: "kilocode", label: "Kilocode", models: [] },
 	"virtual-quota-fallback": { id: "virtual-quota-fallback", label: "Virtual Quota Fallback", models: [] },
 	deepinfra: { id: "deepinfra", label: "DeepInfra", models: [] },
+	"envoy-ai-gateway": { id: "envoy-ai-gateway", label: "Envoy AI Gateway", models: [] },
 	// kilocode_change end
 	"vercel-ai-gateway": { id: "vercel-ai-gateway", label: "Vercel AI Gateway", models: [] },
 }
@@ -642,6 +652,7 @@ export const dynamicProviders = [
 	"kilocode",
 	"virtual-quota-fallback",
 	"deepinfra",
+	"envoy-ai-gateway",
 	// kilocode_change end
 	"vercel-ai-gateway",
 ] as const satisfies readonly ProviderName[]

@@ -565,10 +565,12 @@ export const webviewMessageHandler = async (
 				glama: {},
 				unbound: {},
 				litellm: {},
+				"envoy-ai-gateway": {},
 				"kilocode-openrouter": {}, // kilocode_change
 				ollama: {},
 				lmstudio: {},
 				deepinfra: {}, // kilocode_change
+				"vercel-ai-gateway": {},
 			}
 
 			const safeGetModels = async (options: GetModelsOptions): Promise<ModelRecord> => {
@@ -608,6 +610,17 @@ export const webviewMessageHandler = async (
 						provider: "kilocode-openrouter",
 						kilocodeToken: apiConfiguration.kilocodeToken,
 						kilocodeOrganizationId: apiConfiguration.kilocodeOrganizationId,
+					},
+				},
+				{
+					key: "envoy-ai-gateway",
+					options: {
+						provider: "envoy-ai-gateway",
+						apiKey: message?.values?.litellmApiKey ?? apiConfiguration.litellmApiKey,
+						baseUrl:
+							message?.values?.litellmBaseUrl ??
+							apiConfiguration.litellmBaseUrl ??
+							"http://localhost:8080",
 					},
 				},
 				{ key: "ollama", options: { provider: "ollama", baseUrl: apiConfiguration.ollamaBaseUrl } },

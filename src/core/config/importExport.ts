@@ -6,10 +6,10 @@ import fs from "fs/promises"
 import * as vscode from "vscode"
 import { z, ZodError } from "zod"
 
-import { globalSettingsSchema } from "@roo-code/types"
+import { globalSettingsSchema, type GlobalSettings, type ModeConfig } from "@roo-code/types"
 import { TelemetryService } from "@roo-code/telemetry"
 
-import { ProviderSettingsManager, providerProfilesSchema } from "./ProviderSettingsManager"
+import { ProviderSettingsManager, providerProfilesSchema, type ProviderProfiles } from "./ProviderSettingsManager"
 import { ContextProxy } from "./ContextProxy"
 import { CustomModesManager } from "./CustomModesManager"
 import { t } from "../../i18n"
@@ -40,17 +40,20 @@ export async function importSettingsFromPath(
 	filePath: string,
 	{ providerSettingsManager, contextProxy, customModesManager }: ImportOptions,
 ) {
-	const schema = z.object({
-		providerProfiles: providerProfilesSchema,
-		globalSettings: globalSettingsSchema.optional(),
+	const rawSchema = z.object({
+		providerProfiles: z.unknown(),
+		globalSettings: z.unknown().optional(),
 	})
 
 	try {
 		const previousProviderProfiles = await providerSettingsManager.export()
 
-		const { providerProfiles: newProviderProfiles, globalSettings = {} } = schema.parse(
-			JSON.parse(await fs.readFile(filePath, "utf-8")),
-		)
+		const parsed = rawSchema.parse(JSON.parse(await fs.readFile(filePath, "utf-8")))
+		const newProviderProfiles = providerProfilesSchema.parse(parsed.providerProfiles)
+		const parsedGlobalSettings = parsed.globalSettings
+			? globalSettingsSchema.parse(parsed.globalSettings)
+			: undefined
+		const globalSettings = parsedGlobalSettings ?? ({} as GlobalSettings)
 
 		const providerProfiles = {
 			currentApiConfigName: newProviderProfiles.currentApiConfigName,
@@ -64,9 +67,8 @@ export async function importSettingsFromPath(
 			},
 		}
 
-		await Promise.all(
-			(globalSettings.customModes ?? []).map((mode) => customModesManager.updateCustomMode(mode.slug, mode)),
-		)
+		const customModes = globalSettings.customModes ?? []
+		await Promise.all(customModes.map((mode: ModeConfig) => customModesManager.updateCustomMode(mode.slug, mode)))
 
 		// OpenAI Compatible settings are now correctly stored in codebaseIndexConfig
 		// They will be imported automatically with the config - no special handling needed

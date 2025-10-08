@@ -5,17 +5,19 @@ import { getKiloBaseUriFromToken } from "../../shared/kilocode/token" // kilocod
 import {
 	type MarketplaceItem,
 	type MarketplaceItemType,
+	type ModeMarketplaceItem,
+	type McpMarketplaceItem,
 	modeMarketplaceItemSchema,
 	mcpMarketplaceItemSchema,
 } from "@roo-code/types"
 //import { getRooCodeApiUrl } from "@roo-code/cloud" kilocode_change: use our own api
 
 const modeMarketplaceResponse = z.object({
-	items: z.array(modeMarketplaceItemSchema),
+	items: z.array(z.unknown()),
 })
 
 const mcpMarketplaceResponse = z.object({
-	items: z.array(mcpMarketplaceItemSchema),
+	items: z.array(z.unknown()),
 })
 
 export class RemoteConfigLoader {
@@ -51,8 +53,9 @@ export class RemoteConfigLoader {
 
 		const yamlData = yaml.parse(data)
 		const validated = modeMarketplaceResponse.parse(yamlData)
+		const parsedItems: ModeMarketplaceItem[] = validated.items.map((item) => modeMarketplaceItemSchema.parse(item))
 
-		const items: MarketplaceItem[] = validated.items.map((item) => ({
+		const items: MarketplaceItem[] = parsedItems.map((item) => ({
 			type: "mode" as const,
 			...item,
 		}))
@@ -73,8 +76,9 @@ export class RemoteConfigLoader {
 
 		const yamlData = yaml.parse(data)
 		const validated = mcpMarketplaceResponse.parse(yamlData)
+		const parsedItems: McpMarketplaceItem[] = validated.items.map((item) => mcpMarketplaceItemSchema.parse(item))
 
-		const items: MarketplaceItem[] = validated.items.map((item) => ({
+		const items: MarketplaceItem[] = parsedItems.map((item) => ({
 			type: "mcp" as const,
 			...item,
 		}))

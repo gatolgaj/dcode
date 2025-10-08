@@ -424,10 +424,15 @@ export interface IndexClearedPayload {
 	error?: string
 }
 
-export const installMarketplaceItemWithParametersPayloadSchema = z.object({
-	item: marketplaceItemSchema,
-	parameters: z.record(z.string(), z.any()),
-})
+export const installMarketplaceItemWithParametersPayloadSchema = z
+	.object({
+		item: z.unknown(),
+		parameters: z.record(z.string(), z.any()),
+	})
+	.transform(({ item, parameters }) => ({
+		item: marketplaceItemSchema.parse(item),
+		parameters,
+	}))
 
 export type InstallMarketplaceItemWithParametersPayload = z.infer<
 	typeof installMarketplaceItemWithParametersPayloadSchema

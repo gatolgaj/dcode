@@ -112,6 +112,13 @@ type SettingsViewProps = {
 const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, targetSection }, ref) => {
 	const { t } = useAppTranslation()
 
+	// Add debugging to understand the UI state
+	useEffect(() => {
+		console.log("SettingsView mounted")
+		console.log("onDone callback provided:", !!onDone)
+		console.log("targetSection:", targetSection)
+	}, [onDone, targetSection])
+
 	const extensionState = useExtensionState()
 	const {
 		currentApiConfigName,
@@ -363,7 +370,19 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 	const isSettingValid = !errorMessage
 
 	const handleSubmit = () => {
+		console.log("SettingsView handleSubmit called")
+		console.log("isSettingValid:", isSettingValid)
+		console.log("errorMessage:", errorMessage)
+		console.log("apiConfiguration:", {
+			...apiConfiguration,
+			litellmApiKey: apiConfiguration.litellmApiKey ? "[REDACTED]" : "none",
+			apiProvider: apiConfiguration.apiProvider,
+			litellmBaseUrl: apiConfiguration.litellmBaseUrl,
+			litellmModelId: apiConfiguration.litellmModelId,
+		})
+
 		if (isSettingValid) {
+			console.log("Settings are valid, saving configuration...")
 			vscode.postMessage({ type: "language", text: language })
 			vscode.postMessage({ type: "alwaysAllowReadOnly", bool: alwaysAllowReadOnly })
 			vscode.postMessage({
@@ -434,6 +453,10 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 			vscode.postMessage({ type: "updateSupportPrompt", values: customSupportPrompts || {} })
 			vscode.postMessage({ type: "includeTaskHistoryInEnhance", bool: includeTaskHistoryInEnhance ?? true })
 			vscode.postMessage({ type: "upsertApiConfiguration", text: currentApiConfigName, apiConfiguration })
+			console.log("upsertApiConfiguration message sent with:", {
+				configName: currentApiConfigName,
+				provider: apiConfiguration.apiProvider,
+			})
 			vscode.postMessage({ type: "telemetrySetting", text: telemetrySetting })
 			vscode.postMessage({ type: "profileThresholds", values: profileThresholds })
 			vscode.postMessage({ type: "systemNotificationsEnabled", bool: systemNotificationsEnabled }) // kilocode_change
@@ -448,6 +471,15 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 			// Update cachedState to match the current state to prevent isChangeDetected from being set back to true
 			setCachedState((prevState) => ({ ...prevState, ...extensionState }))
 			setChangeDetected(false)
+
+			if (onDone) {
+				console.log("Calling onDone callback...")
+				onDone()
+			} else {
+				console.log("No onDone callback provided")
+			}
+		} else {
+			console.log("Settings are NOT valid, cannot save. Error:", errorMessage)
 		}
 	}
 
@@ -600,6 +632,13 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 					<h3 className="text-vscode-foreground m-0">{t("settings:header.title")}</h3>
 				</div>
 				<div className="flex gap-2">
+					{(() => {
+						console.log("Rendering Save/Done buttons")
+						console.log("isSettingValid:", isSettingValid)
+						console.log("isChangeDetected:", isChangeDetected)
+						console.log("errorMessage:", errorMessage)
+						return null
+					})()}
 					<StandardTooltip
 						content={
 							!isSettingValid
@@ -611,14 +650,24 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 						<Button
 							variant={isSettingValid ? "default" : "secondary"}
 							className={!isSettingValid ? "!border-vscode-errorForeground" : ""}
-							onClick={handleSubmit}
+							onClick={() => {
+								console.log("Save button clicked!")
+								console.log("isChangeDetected:", isChangeDetected)
+								console.log("isSettingValid:", isSettingValid)
+								handleSubmit()
+							}}
 							disabled={!isChangeDetected || !isSettingValid}
 							data-testid="save-button">
 							{t("settings:common.save")}
 						</Button>
 					</StandardTooltip>
 					<StandardTooltip content={t("settings:header.doneButtonTooltip")}>
-						<Button variant="secondary" onClick={() => checkUnsaveChanges(onDone)}>
+						<Button
+							variant="secondary"
+							onClick={() => {
+								console.log("Done button clicked!")
+								checkUnsaveChanges(onDone)
+							}}>
 							{t("settings:common.done")}
 						</Button>
 					</StandardTooltip>

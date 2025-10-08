@@ -52,6 +52,12 @@ function validateModelsAndKeysProvided(apiConfiguration: ProviderSettings): stri
 				return i18next.t("settings:validation.apiKey")
 			}
 			break
+		case "envoy-ai-gateway":
+			// Base URL is required, API key is optional
+			if (!apiConfiguration.litellmBaseUrl) {
+				return i18next.t("settings:validation.baseUrl")
+			}
+			break
 		case "anthropic":
 			if (!apiConfiguration.apiKey) {
 				return i18next.t("settings:validation.apiKey")
@@ -212,6 +218,8 @@ function getModelIdForProvider(apiConfiguration: ProviderSettings, provider: str
 			return apiConfiguration.requestyModelId
 		case "litellm":
 			return apiConfiguration.litellmModelId
+		case "envoy-ai-gateway":
+			return apiConfiguration.litellmModelId
 		case "openai":
 			return apiConfiguration.openAiModelId
 		case "ollama":
@@ -299,6 +307,9 @@ export function validateModelId(apiConfiguration: ProviderSettings, routerModels
 			modelId = apiConfiguration.lmStudioModelId
 			break
 		case "litellm":
+			modelId = apiConfiguration.litellmModelId
+			break
+		case "envoy-ai-gateway":
 			modelId = apiConfiguration.litellmModelId
 			break
 		// kilocode_change start

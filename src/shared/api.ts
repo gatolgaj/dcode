@@ -25,6 +25,8 @@ const routerNames = [
 	"unbound",
 	"litellm",
 	"kilocode-openrouter",
+	"envoy-ai-gateway", // New Envoy AI Gateway
+	"cerebras", // kilocode_change
 	"ollama",
 	"lmstudio",
 	"io-intelligence",
@@ -152,6 +154,7 @@ export type GetModelsOptions =
 	| { provider: "unbound"; apiKey?: string }
 	| { provider: "litellm"; apiKey: string; baseUrl: string }
 	| { provider: "kilocode-openrouter"; kilocodeToken?: string; kilocodeOrganizationId?: string } // kilocode_change
+	| { provider: "envoy-ai-gateway"; apiKey?: string; baseUrl: string } // New Envoy AI Gateway provider
 	| { provider: "cerebras"; cerebrasApiKey?: string } // kilocode_change
 	| { provider: "ollama"; baseUrl?: string }
 	| { provider: "lmstudio"; baseUrl?: string }

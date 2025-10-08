@@ -22,9 +22,14 @@ export interface SyncCloudProfilesResult {
 	activeProfileId: string
 }
 
+const providerSettingsRecordSchema = z.record(
+	z.string(),
+	providerSettingsWithIdSchema as unknown as z.ZodType<ProviderSettingsWithId>,
+)
+
 export const providerProfilesSchema = z.object({
 	currentApiConfigName: z.string(),
-	apiConfigs: z.record(z.string(), providerSettingsWithIdSchema),
+	apiConfigs: providerSettingsRecordSchema,
 	modeApiConfigs: z.record(z.string(), z.string()).optional(),
 	cloudProfileIds: z.array(z.string()).optional(),
 	migrations: z

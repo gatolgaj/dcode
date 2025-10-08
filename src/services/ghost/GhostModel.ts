@@ -8,7 +8,7 @@ import { ApiStreamChunk } from "../../api/transform/stream"
 const KILOCODE_DEFAULT_MODEL = "mistralai/codestral-2508"
 const MISTRAL_DEFAULT_MODEL = "codestral-latest"
 
-const SUPPORTED_DEFAULT_PROVIDERS = ["mistral", "kilocode", "openrouter"]
+const SUPPORTED_DEFAULT_PROVIDERS = ["envoy-ai-gateway", "mistral", "kilocode", "openrouter"]
 
 export class GhostModel {
 	private apiHandler: ApiHandler | null = null

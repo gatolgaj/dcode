@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react"
 import { useExtensionState } from "../../../context/ExtensionStateContext"
-import { validateApiConfiguration } from "../../../utils/validate"
+import { validateApiConfigurationExcludingModelErrors } from "@src/utils/validate"
 import { vscode } from "../../../utils/vscode"
 import { Tab, TabContent } from "../../common/Tab"
 import { useAppTranslation } from "../../../i18n/TranslationContext"
@@ -24,15 +24,30 @@ const WelcomeView = () => {
 	const { t } = useAppTranslation()
 
 	const handleSubmit = useCallback(() => {
-		const error = apiConfiguration ? validateApiConfiguration(apiConfiguration) : undefined
+		console.log("Kilo WelcomeView handleSubmit called")
+		console.log("apiConfiguration:", {
+			...apiConfiguration,
+			litellmApiKey: apiConfiguration?.litellmApiKey ? "[REDACTED]" : "none",
+			apiProvider: apiConfiguration?.apiProvider,
+			litellmBaseUrl: apiConfiguration?.litellmBaseUrl,
+			litellmModelId: apiConfiguration?.litellmModelId,
+		})
+		console.log("currentApiConfigName:", currentApiConfigName)
+
+		const error = apiConfiguration ? validateApiConfigurationExcludingModelErrors(apiConfiguration) : undefined
+		console.log("Kilo Welcome validation error:", error)
 
 		if (error) {
+			console.log("Kilo Welcome validation failed:", error)
 			setErrorMessage(error)
 			return
 		}
 
+		console.log("Kilo Welcome validation passed, saving...")
 		setErrorMessage(undefined)
+		console.log("About to send upsertApiConfiguration from Kilo Welcome...")
 		vscode.postMessage({ type: "upsertApiConfiguration", text: currentApiConfigName, apiConfiguration })
+		console.log("upsertApiConfiguration sent from Kilo Welcome")
 	}, [apiConfiguration, currentApiConfigName])
 
 	const isSettingUpKiloCode =
@@ -59,7 +74,13 @@ const WelcomeView = () => {
 								{t("kilocode:settings.provider.login")}
 							</ButtonLink>
 						) : (
-							<ButtonPrimary onClick={handleSubmit}>{t("welcome:start")}</ButtonPrimary>
+							<ButtonPrimary
+								onClick={() => {
+									console.log("Kilo Welcome Save Configuration button clicked!")
+									handleSubmit()
+								}}>
+								{t("welcome:start")}
+							</ButtonPrimary>
 						)}
 					</>
 				) : (

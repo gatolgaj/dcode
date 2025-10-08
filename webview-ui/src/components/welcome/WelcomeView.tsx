@@ -6,7 +6,7 @@ import { VSCodeButton, VSCodeLink } from "@vscode/webview-ui-toolkit/react"
 import type { ProviderSettings } from "@roo-code/types"
 
 import { useExtensionState } from "@src/context/ExtensionStateContext"
-import { validateApiConfiguration } from "@src/utils/validate"
+import { validateApiConfigurationExcludingModelErrors } from "@src/utils/validate"
 import { vscode } from "@src/utils/vscode"
 import { useAppTranslation } from "@src/i18n/TranslationContext"
 import { getRequestyAuthUrl, getOpenRouterAuthUrl } from "@src/oauth/urls"
@@ -30,15 +30,40 @@ const WelcomeView = () => {
 	)
 
 	const handleSubmit = useCallback(() => {
-		const error = apiConfiguration ? validateApiConfiguration(apiConfiguration) : undefined
+		console.log("WelcomeView handleSubmit called")
+		console.log("apiConfiguration exists:", !!apiConfiguration)
+		console.log("currentApiConfigName:", currentApiConfigName)
+		console.log("apiConfiguration:", {
+			...apiConfiguration,
+			litellmApiKey: apiConfiguration?.litellmApiKey ? "[REDACTED]" : "none",
+			apiProvider: apiConfiguration?.apiProvider,
+			litellmBaseUrl: apiConfiguration?.litellmBaseUrl,
+			litellmModelId: apiConfiguration?.litellmModelId,
+		})
+
+		if (!apiConfiguration) {
+			console.log("No apiConfiguration, cannot proceed")
+			setErrorMessage("No API configuration found")
+			return
+		}
+
+		// Use validateApiConfigurationExcludingModelErrors since Welcome view doesn't have routerModels
+		console.log("Starting validation...")
+		const error = validateApiConfigurationExcludingModelErrors(apiConfiguration)
+		console.log("Welcome validation error:", error)
 
 		if (error) {
+			console.log("Welcome validation failed, setting error message:", error)
 			setErrorMessage(error)
 			return
 		}
 
+		console.log("Welcome validation passed, saving configuration...")
 		setErrorMessage(undefined)
+
+		console.log("About to send upsertApiConfiguration message...")
 		vscode.postMessage({ type: "upsertApiConfiguration", text: currentApiConfigName, apiConfiguration })
+		console.log("upsertApiConfiguration message sent from Welcome view")
 	}, [apiConfiguration, currentApiConfigName])
 
 	// Using a lazy initializer so it reads once at mount
@@ -144,7 +169,22 @@ const WelcomeView = () => {
 							{t("welcome:importSettings")}
 						</VSCodeLink>
 					</div>
-					<VSCodeButton onClick={handleSubmit} appearance="primary">
+					<VSCodeButton
+						onClick={() => {
+							console.log("Save Configuration button clicked!")
+							handleSubmit()
+						}}
+						appearance="primary"
+						disabled={(() => {
+							const hasError = !!errorMessage
+							console.log("Save Configuration button state:")
+							console.log("- errorMessage:", errorMessage)
+							console.log("- disabled:", hasError)
+							console.log("- apiProvider:", apiConfiguration?.apiProvider)
+							console.log("- litellmBaseUrl:", apiConfiguration?.litellmBaseUrl)
+							console.log("- litellmModelId:", apiConfiguration?.litellmModelId)
+							return hasError
+						})()}>
 						{t("welcome:start")}
 					</VSCodeButton>
 					{errorMessage && <div className="text-vscode-errorForeground">{errorMessage}</div>}

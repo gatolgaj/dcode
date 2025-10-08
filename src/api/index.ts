@@ -33,6 +33,7 @@ import {
 	VirtualQuotaFallbackHandler,
 	GeminiCliHandler,
 	DeepInfraHandler,
+	EnvoyAiGatewayHandler,
 	// kilocode_change end
 	ClaudeCodeHandler,
 	QwenCodeHandler,
@@ -97,6 +98,12 @@ export interface ApiHandler {
 export function buildApiHandler(configuration: ProviderSettings): ApiHandler {
 	const { apiProvider, ...options } = configuration
 
+	console.log("buildApiHandler called with provider:", apiProvider)
+	console.log("buildApiHandler configuration:", {
+		...configuration,
+		apiKey: configuration.litellmApiKey ? "[REDACTED]" : "none",
+	})
+
 	switch (apiProvider) {
 		// kilocode_change start
 		case "kilocode":
@@ -107,6 +114,21 @@ export function buildApiHandler(configuration: ProviderSettings): ApiHandler {
 			return new VirtualQuotaFallbackHandler(options)
 		case "deepinfra":
 			return new DeepInfraHandler(options)
+		case "envoy-ai-gateway": {
+			console.log("Creating EnvoyAiGatewayHandler with options:", {
+				...options,
+				litellmApiKey: options.litellmApiKey ? "[REDACTED]" : "none",
+			})
+			const handler = new EnvoyAiGatewayHandler(options)
+			console.log("EnvoyAiGatewayHandler created:", handler)
+			// Add VS Code notification for debugging
+			import("vscode").then((vscode) => {
+				vscode.window.showInformationMessage(
+					`🔧 EnvoyAiGatewayHandler created with baseURL: ${options.litellmBaseUrl || "http://localhost:8080"}`,
+				)
+			})
+			return handler
+		}
 		// kilocode_change end
 		case "anthropic":
 			return new AnthropicHandler(options)
