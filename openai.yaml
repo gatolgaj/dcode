@@ -200,4 +200,4 @@ metadata:
 type: Opaque
 stringData:
   # Replace with your OpenAI API key.
-  apiKey: REDACTED  # Replace with your OpenAI API key.
+  apiKey: <OpenAI Key>
