@@ -32,7 +32,6 @@ import {
 	// kilocode_change start
 	VirtualQuotaFallbackHandler,
 	GeminiCliHandler,
-	DeepInfraHandler,
 	EnvoyAiGatewayHandler,
 	// kilocode_change end
 	ClaudeCodeHandler,
@@ -42,9 +41,11 @@ import {
 	DoubaoHandler,
 	ZAiHandler,
 	FireworksHandler,
+	SyntheticHandler, // kilocode_change
 	RooHandler,
 	FeatherlessHandler,
 	VercelAiGatewayHandler,
+	DeepInfraHandler,
 } from "./providers"
 // kilocode_change start
 import { KilocodeOpenrouterHandler } from "./providers/kilocode-openrouter"
@@ -108,12 +109,12 @@ export function buildApiHandler(configuration: ProviderSettings): ApiHandler {
 		// kilocode_change start
 		case "kilocode":
 			return new KilocodeOpenrouterHandler(options)
+		case "kilocode-openrouter": // temp typing fix
+			return new KilocodeOpenrouterHandler(options)
 		case "gemini-cli":
 			return new GeminiCliHandler(options)
 		case "virtual-quota-fallback":
 			return new VirtualQuotaFallbackHandler(options)
-		case "deepinfra":
-			return new DeepInfraHandler(options)
 		case "envoy-ai-gateway": {
 			console.log("Creating EnvoyAiGatewayHandler with options:", {
 				...options,
@@ -178,6 +179,8 @@ export function buildApiHandler(configuration: ProviderSettings): ApiHandler {
 			return new XAIHandler(options)
 		case "groq":
 			return new GroqHandler(options)
+		case "deepinfra":
+			return new DeepInfraHandler(options)
 		case "huggingface":
 			return new HuggingFaceHandler(options)
 		case "chutes":
@@ -192,6 +195,10 @@ export function buildApiHandler(configuration: ProviderSettings): ApiHandler {
 			return new ZAiHandler(options)
 		case "fireworks":
 			return new FireworksHandler(options)
+		// kilocode_change start
+		case "synthetic":
+			return new SyntheticHandler(options)
+		// kilocode_change end
 		case "io-intelligence":
 			return new IOIntelligenceHandler(options)
 		case "roo":

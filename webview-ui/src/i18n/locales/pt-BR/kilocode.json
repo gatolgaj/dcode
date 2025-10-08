@@ -2,8 +2,8 @@
 	"welcome": {
 		"greeting": "Bem-vindo ao Kilo Code!",
 		"introText1": "Kilo Code é um agente de codificação AI gratuito e de código aberto.",
-		"introText2": "Funciona com os mais recentes modelos de IA como Claude 4 Sonnet, Gemini 2.5 Pro, GPT-4.1, e mais de 450 outros.",
-		"introText3": "Crie uma conta gratuita e receba até $25 em tokens para usar em qualquer modelo de IA.",
+		"introText2": "Funciona com os mais recentes modelos de IA como Claude Sonnet 4.5, Gemini 2.5 Pro, GPT-5, e mais de 450 outros.",
+		"introText3": "Crie uma conta gratuita e receba $20 em créditos bônus ao recarregar pela primeira vez.",
 		"ctaButton": "Começar",
 		"manualModeButton": "Use sua própria chave de API",
 		"alreadySignedUp": "Já se cadastrou?",
@@ -12,6 +12,18 @@
 	"lowCreditWarning": {
 		"addCredit": "Adicionar crédito",
 		"lowBalance": "Seu saldo do Kilo Code está baixo"
+	},
+	"pagination": {
+		"previous": "Anterior",
+		"next": "Próximo",
+		"page": "Página {{page}} / {{count}}"
+	},
+	"invalidModel": {
+		"alphaPeriodEnded": "🎉 O período alfa para {{model}} terminou! Mude para um modelo diferente para continuar.",
+		"notAllowedForTeam": "⚠️ Sua organização não permite o uso do modelo {{model}}. Mude para um modelo diferente para continuar.",
+		"modelUnavailable": "⚠️ O modelo {{model}} não está disponível. Mude para um modelo diferente para continuar.",
+		"continueWith": "Continuar com {{model}}",
+		"continue": "Continuar"
 	},
 	"pricing": {
 		"costUnknown": "custo desconhecido",
@@ -37,7 +49,8 @@
 			"logout": "Sair do Kilo Code",
 			"automaticFetch": "Os modelos mais recentes estão automaticamente disponíveis no Kilo Code. Se você não tem certeza de qual modelo escolher, o Kilo Code funciona melhor com os modelos recomendados listados no topo em <strong>negrito</strong>.",
 			"providerRouting": {
-				"title": "Kilo Code - Roteamento de Provedor OpenRouter",
+				"title": "Roteamento de Provedor",
+				"managedByOrganization": "As configurações de Roteamento de Provedor são gerenciadas pela sua organização.",
 				"description": "O Kilo Code roteia as solicitações para os melhores provedores disponíveis para o seu modelo. Por padrão, as solicitações são balanceadas em carga entre os principais provedores para maximizar o tempo de atividade. No entanto, você pode escolher um provedor específico para usar para este modelo.",
 				"sorting": {
 					"default": "Ordenação padrão do provedor",
@@ -191,7 +204,6 @@
 	"ghost": {
 		"title": "Autocomplete",
 		"settings": {
-			"autoTrigger": "Ativação Automática",
 			"triggers": "Gatilhos",
 			"keybindingDescription": "As funcionalidades do Autocomplete podem ser ativadas por comandos. Você pode configurar os <DocsLink>Atalhos de Teclado aqui</DocsLink>.",
 			"enableAutoTrigger": {
@@ -203,11 +215,11 @@
 				"description": "O atraso em segundos antes do Kilo Code ativar o Autocomplete depois que você parar de digitar. Um atraso menor significa sugestões mais rápidas, mas pode ser mais intensivo em recursos."
 			},
 			"enableQuickInlineTaskKeybinding": {
-				"label": "Tarefa Rápida",
+				"label": "Tarefa Rápida ({{keybinding}})",
 				"description": "Precisa apenas de uma mudança rápida? Selecione algum código (ou não!) e pressione Cmd+I. Descreva seu objetivo em português simples (\"criar um componente React com essas props\", \"adicionar tratamento de erro a esta função\"), e obtenha múltiplas sugestões prontas para uso diretamente no seu editor. <DocsLink>Ver atalho</DocsLink>"
 			},
 			"enableSmartInlineTaskKeybinding": {
-				"label": "Autocomplete Manual",
+				"label": "Preenchimento Automático Manual ({{keybinding}})",
 				"description": "Precisa de uma correção rápida, completação ou refatoração? O Kilo usará o contexto ao redor para oferecer melhorias imediatas, mantendo você no fluxo. <DocsLink>Ver atalho</DocsLink>"
 			},
 			"enableCustomProvider": {
@@ -219,7 +231,8 @@
 				"label": "Configuração da API",
 				"current": "Usar configuração da API atualmente selecionada",
 				"description": "Selecione uma configuração da API para usar nos prompts do Autocomplete, ou apenas use a que está atualmente selecionada"
-			}
+			},
+			"keybindingNotFound": "não encontrado"
 		}
 	},
 	"virtualProvider": {

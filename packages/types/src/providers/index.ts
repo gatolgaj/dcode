@@ -7,10 +7,10 @@ export * from "./deepseek.js"
 export * from "./doubao.js"
 export * from "./featherless.js"
 export * from "./fireworks.js"
+export * from "./synthetic.js" // kilocode_change
 export * from "./gemini.js"
 // kilocode_change start
 export * from "./gemini-cli.js"
-export * from "./deepinfra.js"
 // kilocode_change end
 export * from "./glama.js"
 export * from "./groq.js"
@@ -33,3 +33,4 @@ export * from "./vscode-llm.js"
 export * from "./xai.js"
 export * from "./vercel-ai-gateway.js"
 export * from "./zai.js"
+export * from "./deepinfra.js"
