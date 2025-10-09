@@ -33,12 +33,15 @@
 ## Quick Start
 
 1. **Install D.Code Studio**
+
     - Find the extension on the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=dcode.D-Code), or run `code --install-extension dcode.D-Code`.
 
 2. **Authenticate with Deloitte OneID**
+
     - Launch the command palette (`⌘⇧P` / `Ctrl+Shift+P`) → `D.Code: Sign In`. Your workspace will inherit the correct entitlements automatically.
 
 3. **Choose your mode**
+
     - Use `D.Code: Switch Mode` to move between **Architect** (planning), **Builder** (implementation), **Resolver** (debug/remediation), or any custom Deloitte mode you create.
 
 4. **Collaborate with the agent**
@@ -117,3 +120,5 @@ We acknowledge the foundational work of the Roo Code and Cline communities and c
 ---
 
 **Shape the future of delivery. Build with the green dot.**
+
+---
