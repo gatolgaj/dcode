@@ -22,6 +22,7 @@ describe("getModelsByProvider", () => {
 			litellm: { "test-model": testModel },
 			"kilocode-openrouter": { "test-model": testModel },
 			"envoy-ai-gateway": { "test-model": testModel },
+			"envoy-ai-gateway": { "test-model": testModel },
 			ollama: { "test-model": testModel },
 			lmstudio: { "test-model": testModel },
 			"io-intelligence": { "test-model": testModel },

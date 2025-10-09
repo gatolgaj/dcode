@@ -1,6 +1,6 @@
 import { Anthropic } from "@anthropic-ai/sdk"
 
-import type { ProviderSettings, ModelInfo } from "@roo-code/types"
+import type { ProviderSettings, ProviderName, ModelInfo } from "@roo-code/types"
 
 import { ApiStream } from "./transform/stream"
 
@@ -96,7 +96,13 @@ export interface ApiHandler {
 	countTokens(content: Array<Anthropic.Messages.ContentBlockParam>): Promise<number>
 }
 
-export function buildApiHandler(configuration: ProviderSettings): ApiHandler {
+type ExtendedProviderName = ProviderName | "envoy-ai-gateway"
+
+type ExtendedProviderSettings = ProviderSettings & {
+	apiProvider?: ExtendedProviderName
+}
+
+export function buildApiHandler(configuration: ExtendedProviderSettings): ApiHandler {
 	const { apiProvider, ...options } = configuration
 
 	console.log("buildApiHandler called with provider:", apiProvider)
@@ -105,7 +111,7 @@ export function buildApiHandler(configuration: ProviderSettings): ApiHandler {
 		apiKey: configuration.litellmApiKey ? "[REDACTED]" : "none",
 	})
 
-	switch (apiProvider) {
+	switch (apiProvider as ExtendedProviderName | undefined) {
 		// kilocode_change start
 		case "kilocode":
 			return new KilocodeOpenrouterHandler(options)
@@ -210,7 +216,6 @@ export function buildApiHandler(configuration: ProviderSettings): ApiHandler {
 		case "vercel-ai-gateway":
 			return new VercelAiGatewayHandler(options)
 		default:
-			apiProvider satisfies "gemini-cli" | undefined
 			return new AnthropicHandler(options)
 	}
 }
