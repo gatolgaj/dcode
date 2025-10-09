@@ -43,6 +43,7 @@ export const DEFAULT_CONSECUTIVE_MISTAKE_LIMIT = 3
 export const dynamicProviders = [
 	"openrouter",
 	"vercel-ai-gateway",
+	"envoy-ai-gateway",
 	"huggingface",
 	"litellm",
 	"kilocode-openrouter",
@@ -138,7 +139,6 @@ export const providerNames = [
 	"roo",
 	// kilocode_change start
 	"kilocode",
-	"gemini-cli",
 	"virtual-quota-fallback",
 	"envoy-ai-gateway",
 	"synthetic",
@@ -646,6 +646,7 @@ export const modelIdKeysByProvider: Record<TypicalProvider, ModelIdKey> = {
 	groq: "apiModelId",
 	chutes: "apiModelId",
 	litellm: "litellmModelId",
+	"envoy-ai-gateway": "litellmModelId",
 	huggingface: "huggingFaceModelId",
 	cerebras: "apiModelId",
 	sambanova: "apiModelId",
@@ -799,24 +800,3 @@ export const MODELS_BY_PROVIDER: Record<
 	"envoy-ai-gateway": { id: "envoy-ai-gateway", label: "Envoy AI Gateway", models: [] },
 	"vercel-ai-gateway": { id: "vercel-ai-gateway", label: "Vercel AI Gateway", models: [] },
 }
-
-export const dynamicProviders = [
-	"glama",
-	"huggingface",
-	"litellm",
-	"openrouter",
-	"requesty",
-	"unbound",
-	// kilocode_change start
-	"kilocode",
-	"virtual-quota-fallback",
-	"deepinfra",
-	"envoy-ai-gateway",
-	// kilocode_change end
-	"vercel-ai-gateway",
-] as const satisfies readonly ProviderName[]
-
-export type DynamicProvider = (typeof dynamicProviders)[number]
-
-export const isDynamicProvider = (key: string): key is DynamicProvider =>
-	dynamicProviders.includes(key as DynamicProvider)

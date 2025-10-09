@@ -107,14 +107,6 @@ import { getKiloCodeWrapperProperties } from "../../core/kilocode/wrapper"
 export type ClineProviderState = Awaited<ReturnType<ClineProvider["getState"]>>
 // kilocode_change end
 
-type PendingEditOperation = {
-	messageTs: number
-	editedContent: string
-	images?: string[]
-	messageIndex: number
-	apiConversationHistoryIndex: number
-}
-
 /**
  * https://github.com/microsoft/vscode-webview-ui-toolkit-samples/blob/main/default/weather-webview/src/providers/WeatherViewProvider.ts
  * https://github.com/KumarVariable/vscode-extension-sidebar-html/blob/master/src/customSidebarViewProvider.ts
@@ -160,7 +152,6 @@ export class ClineProvider
 	private currentWorkspacePath: string | undefined
 
 	private recentTasksCache?: string[]
-	private pendingOperations: Map<string, PendingEditOperation> = new Map()
 	private static readonly PENDING_OPERATION_TIMEOUT_MS = 30000 // 30 seconds
 
 	public isViewLaunched = false
@@ -535,7 +526,7 @@ export class ClineProvider
 		}, ClineProvider.PENDING_OPERATION_TIMEOUT_MS)
 
 		// Store the operation
-		this.pendingOperations.set(operationId, {
+		this.pendingEditOperations.set(operationId, {
 			...editData,
 			timeoutId,
 			createdAt: Date.now(),
@@ -548,17 +539,17 @@ export class ClineProvider
 	 * Gets a pending edit operation by ID
 	 */
 	private getPendingEditOperation(operationId: string): PendingEditOperation | undefined {
-		return this.pendingOperations.get(operationId)
+		return this.pendingEditOperations.get(operationId)
 	}
 
 	/**
 	 * Clears a specific pending edit operation
 	 */
 	private clearPendingEditOperation(operationId: string): boolean {
-		const operation = this.pendingOperations.get(operationId)
+		const operation = this.pendingEditOperations.get(operationId)
 		if (operation) {
 			clearTimeout(operation.timeoutId)
-			this.pendingOperations.delete(operationId)
+			this.pendingEditOperations.delete(operationId)
 			this.log(`[clearPendingEditOperation] Cleared pending operation: ${operationId}`)
 			return true
 		}
@@ -569,10 +560,10 @@ export class ClineProvider
 	 * Clears all pending edit operations
 	 */
 	private clearAllPendingEditOperations(): void {
-		for (const [operationId, operation] of this.pendingOperations) {
+		for (const operation of this.pendingEditOperations.values()) {
 			clearTimeout(operation.timeoutId)
 		}
-		this.pendingOperations.clear()
+		this.pendingEditOperations.clear()
 		this.log(`[clearAllPendingEditOperations] Cleared all pending operations`)
 	}
 
@@ -1186,18 +1177,6 @@ export class ClineProvider
 
 		const messageDisposable = webview.onDidReceiveMessage(onReceiveMessage)
 		this.webviewDisposables.push(messageDisposable)
-	}
-
-	public setPendingEditOperation(operationId: string, operation: PendingEditOperation) {
-		this.pendingEditOperations.set(operationId, operation)
-	}
-
-	public consumePendingEditOperation(operationId: string) {
-		const pendingOperation = this.pendingEditOperations.get(operationId)
-		if (pendingOperation) {
-			this.pendingEditOperations.delete(operationId)
-		}
-		return pendingOperation
 	}
 
 	/**

@@ -101,6 +101,7 @@ export default defineConfig(({ mode }) => {
 				"@src": resolve(__dirname, "./src"),
 				"@roo": resolve(__dirname, "../src/shared"),
 			},
+			dedupe: ["react", "react-dom"],
 		},
 		build: {
 			outDir,

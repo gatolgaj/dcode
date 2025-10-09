@@ -57,15 +57,20 @@ export class TerminalRegistry {
 						terminalId: terminal?.id,
 					})
 
-					if (terminal) {
-						terminal.setActiveStream(stream)
-						terminal.busy = true // Mark terminal as busy when shell execution starts
-					} else {
-						console.error(
-							"[onDidStartTerminalShellExecution] Shell execution started, but not from a Kilo Code-registered terminal:",
-							e,
+					if (!terminal) {
+						console.debug(
+							"[onDidStartTerminalShellExecution] Ignoring shell execution from unregistered terminal",
+							{
+								terminalName: e.terminal.name,
+								command: e.execution?.commandLine?.value,
+								shell: e.terminal?.state?.shell,
+							},
 						)
+						return
 					}
+
+					terminal.setActiveStream(stream)
+					terminal.busy = true // Mark terminal as busy when shell execution starts
 				},
 			)
 
@@ -86,11 +91,14 @@ export class TerminalRegistry {
 					})
 
 					if (!terminal) {
-						console.error(
-							"[onDidEndTerminalShellExecution] Shell execution ended, but not from a Kilo Code-registered terminal:",
-							e,
+						console.debug(
+							"[onDidEndTerminalShellExecution] Ignoring shell execution end from unregistered terminal",
+							{
+								terminalName: e.terminal.name,
+								command: e.execution?.commandLine?.value,
+								exitCode: e.exitCode,
+							},
 						)
-
 						return
 					}
 

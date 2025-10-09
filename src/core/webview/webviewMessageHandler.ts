@@ -791,19 +791,18 @@ export const webviewMessageHandler = async (
 
 			const routerModels: Record<RouterName, ModelRecord> = {
 				openrouter: {},
+				requesty: {},
+				glama: {},
+				unbound: {},
+				litellm: {},
+				"kilocode-openrouter": {}, // kilocode_change
+				"envoy-ai-gateway": {},
 				"vercel-ai-gateway": {},
 				huggingface: {},
-				litellm: {},
-				"envoy-ai-gateway": {},
-				"kilocode-openrouter": {}, // kilocode_change
-				deepinfra: {},
-				"io-intelligence": {},
-				requesty: {},
-				unbound: {},
-				glama: {},
 				ollama: {},
 				lmstudio: {},
-				"vercel-ai-gateway": {},
+				"io-intelligence": {},
+				deepinfra: {},
 			}
 
 			const safeGetModels = async (options: GetModelsOptions): Promise<ModelRecord> => {
