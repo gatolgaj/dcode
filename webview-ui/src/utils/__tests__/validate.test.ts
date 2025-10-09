@@ -59,6 +59,7 @@ describe("Model Validation Functions", () => {
 		lmstudio: {},
 		deepinfra: {},
 		"io-intelligence": {},
+		"envoy-ai-gateway": {},
 		"vercel-ai-gateway": {},
 		huggingface: {},
 	}

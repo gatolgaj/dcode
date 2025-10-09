@@ -3,7 +3,7 @@ import i18next from "i18next"
 import {
 	type ProviderSettings,
 	type OrganizationAllowList,
-	modelIdKeysByProvider,
+	type ProviderName,
 	isProviderName,
 	isDynamicProvider,
 } from "@roo-code/types"
@@ -225,7 +225,7 @@ function validateProviderAgainstOrganizationSettings(
 	}
 }
 
-function getModelIdForProvider(apiConfiguration: ProviderSettings, provider: string): string | undefined {
+function getModelIdForProvider(apiConfiguration: ProviderSettings, provider: ProviderName): string | undefined {
 	switch (provider) {
 		case "openrouter":
 			return apiConfiguration.openRouterModelId
@@ -261,8 +261,6 @@ function getModelIdForProvider(apiConfiguration: ProviderSettings, provider: str
 		default:
 			return apiConfiguration.apiModelId
 	}
-
-	return apiConfiguration[modelIdKeysByProvider[provider]]
 }
 
 /**
@@ -322,17 +320,14 @@ function validateDynamicProviderModelId(
 		case "glama":
 			modelId = apiConfiguration.glamaModelId
 			break
+		case "kilocode-openrouter":
+			modelId = apiConfiguration.openRouterModelId
+			break
 		case "unbound":
 			modelId = apiConfiguration.unboundModelId
 			break
 		case "requesty":
 			modelId = apiConfiguration.requestyModelId
-			break
-		case "ollama":
-			modelId = apiConfiguration.ollamaModelId
-			break
-		case "lmstudio":
-			modelId = apiConfiguration.lmStudioModelId
 			break
 		case "litellm":
 			modelId = apiConfiguration.litellmModelId
@@ -347,6 +342,9 @@ function validateDynamicProviderModelId(
 		// kilocode_change end
 		case "io-intelligence":
 			modelId = apiConfiguration.ioIntelligenceModelId
+			break
+		case "huggingface":
+			modelId = apiConfiguration.huggingFaceModelId
 			break
 		case "vercel-ai-gateway":
 			modelId = apiConfiguration.vercelAiGatewayModelId
